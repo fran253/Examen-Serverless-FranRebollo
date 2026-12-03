@@ -15,6 +15,14 @@ provider:
       Ref: FestivalCheckInInscripciones
     FCI_TABLA_USUARIOS:
       Ref: FestivalCheckInUsuarios
+    TABLA_PROYECTOS:
+      Ref: TablaProyectos
+    TABLA_INCIDENCIAS:
+      Ref: TablaIncidenciasProyecto
+    TABLA_MEDIDAS:
+      Ref: TablaMedidas
+    TABLA_INCIDENCIA_MEDIDA:
+      Ref: TablaIncidenciaMedida
   httpApi:
     payload: '2.0'
     cors:
@@ -90,6 +98,85 @@ functions:
       - httpApi:
           method: POST
           path: /events/{eventId}/registrations/{userId}
+#EXAMEN
+  crearProyecto:
+      handler: src/proyectos/crear-proyecto/handler.handler
+      events:
+        - httpApi:
+            method: POST
+            path: /proyectos
+  crearIncidencia:
+      handler: src/incidencias/crear-incidencia/handler.handler
+      events:
+        - httpApi:
+            method: POST
+            path: /proyectos/{proyectoId}/incidencias
+  modificarPrioridad:
+      handler: src/incidencias/modificar-prioridad/handler.handler
+      events:
+        - httpApi:
+            method: PATCH
+            path: /incidencias/{incidenciaId}
+  listarIncidenciasPorProyecto:
+      handler: src/incidencias/listar-por-proyecto/handler.handler
+      events:
+        - httpApi:
+            method: GET
+            path: /proyectos/{proyectoId}/incidencias
+  listarIncidencias:
+      handler: src/incidencias/listar-incidencias/handler.handler
+      events:
+        - httpApi:
+            method: GET
+            path: /incidencias
+  eliminarIncidencia:
+      handler: src/incidencias/eliminar-incidencia/handler.handler
+      events:
+        - httpApi:
+            method: DELETE
+            path: /incidencias/{incidenciaId}
+  crearMedida:
+      handler: src/medidas-correctivas/crear-medida/handler.handler
+      events:
+        - httpApi:
+            method: POST
+            path: /medidas-correctivas
+  anadirMedida:
+      handler: src/incidencias-medidas/anadir-medida/handler.handler
+      events:
+        - httpApi:
+            method: POST
+            path: /incidencias/{incidenciaId}/medidas
+  cambiarEstado:
+      handler: src/incidencias-medidas/cambiar-estado/handler.handler
+      events:
+        - httpApi:
+            method: PATCH
+            path: /incidencias/{incidenciaId}/medidas/{medidaId}
+  listarMedidas:
+      handler: src/incidencias-medidas/listar-medidas/handler.handler
+      events:
+        - httpApi:
+            method: GET
+            path: /incidencias/{incidenciaId}/medidas
+  quitarMedida:
+      handler: src/incidencias-medidas/quitar-medida/handler.handler
+      events:
+        - httpApi:
+            method: DELETE
+            path: /incidencias/{incidenciaId}/medidas/{medidaId}
+  listarProyectos:
+      handler: src/proyectos/listar-proyectos/handler.handler
+      events:
+        - httpApi:
+            method: GET
+            path: /proyectos
+  listarIncidenciasPorMedida:
+      handler: src/medidas-correctivas/listar-incidencias/handler.handler
+      events:
+        - httpApi:
+            method: GET
+            path: /medidas-correctivas/{medidaId}/incidencias
 
 resources:
   Resources:
@@ -176,6 +263,85 @@ resources:
         KeySchema:
           - AttributeName: USER_ID
             KeyType: HASH
+
+    TablaProyectos:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: PROYECTOS_examen-ch15-20261203
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: PROYECTO_ID
+            AttributeType: N
+        KeySchema:
+          - AttributeName: PROYECTO_ID
+            KeyType: HASH
+
+    TablaIncidenciasProyecto:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: INCIDENCIAS_examen-ch15-20261203
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: INCIDENCIA_ID
+            AttributeType: N
+          - AttributeName: PROYECTO_ID
+            AttributeType: N
+        KeySchema:
+          - AttributeName: INCIDENCIA_ID
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: PorProyecto
+            KeySchema:
+              - AttributeName: PROYECTO_ID
+                KeyType: HASH
+              - AttributeName: INCIDENCIA_ID
+                KeyType: RANGE
+            Projection:
+              ProjectionType: INCLUDE
+              NonKeyAttributes:
+                - DESCRIPCION
+                - PRIORIDAD
+                - UBICACION
+
+    TablaMedidas:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: MEDIDAS_CORRECTIVAS_examen-ch15-20261203
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: MEDIDA_ID
+            AttributeType: N
+        KeySchema:
+          - AttributeName: MEDIDA_ID
+            KeyType: HASH
+
+    TablaIncidenciaMedida:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: INCIDENCIA_MEDIDA_examen-ch15-20261203
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: INCIDENCIA_ID
+            AttributeType: N
+          - AttributeName: MEDIDA_ID
+            AttributeType: N
+        KeySchema:
+          - AttributeName: INCIDENCIA_ID
+            KeyType: HASH
+          - AttributeName: MEDIDA_ID
+            KeyType: RANGE
+        GlobalSecondaryIndexes:
+          - IndexName: PorMedida
+            KeySchema:
+              - AttributeName: MEDIDA_ID
+                KeyType: HASH
+              - AttributeName: INCIDENCIA_ID
+                KeyType: RANGE
+            Projection:
+              ProjectionType: INCLUDE
+              NonKeyAttributes:
+                - ESTADO
+                - OBSERVACION
   Outputs:
     NombreTablaEventosFCI:
       Value:

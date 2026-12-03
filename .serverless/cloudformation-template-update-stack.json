@@ -1,0 +1,3512 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "The AWS CloudFormation template for this Serverless application",
+  "Resources": {
+    "ServerlessDeploymentBucket": {
+      "Type": "AWS::S3::Bucket",
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ServerlessDeploymentBucketPolicy": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": {
+          "Ref": "ServerlessDeploymentBucket"
+        },
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:*",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Resource": [
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":s3:::",
+                      {
+                        "Ref": "ServerlessDeploymentBucket"
+                      },
+                      "/*"
+                    ]
+                  ]
+                },
+                {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":s3:::",
+                      {
+                        "Ref": "ServerlessDeploymentBucket"
+                      }
+                    ]
+                  ]
+                }
+              ],
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": false
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "CrearObraLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearObra"
+      }
+    },
+    "SaludLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-salud"
+      }
+    },
+    "CrearEventoLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearEvento"
+      }
+    },
+    "BuscarEventoLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-buscarEvento"
+      }
+    },
+    "ListarEventosLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarEventos"
+      }
+    },
+    "CrearUsuarioLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearUsuario"
+      }
+    },
+    "ConsultarInscripcionLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-consultarInscripcion"
+      }
+    },
+    "InscribirUsuarioLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-inscribirUsuario"
+      }
+    },
+    "CrearProyectoLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearProyecto"
+      }
+    },
+    "CrearIncidenciaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearIncidencia"
+      }
+    },
+    "ModificarPrioridadLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-modificarPrioridad"
+      }
+    },
+    "ListarIncidenciasPorProyectoLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarIncidenciasPorProyecto"
+      }
+    },
+    "ListarIncidenciasLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarIncidencias"
+      }
+    },
+    "EliminarIncidenciaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-eliminarIncidencia"
+      }
+    },
+    "CrearMedidaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-crearMedida"
+      }
+    },
+    "AnadirMedidaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-anadirMedida"
+      }
+    },
+    "CambiarEstadoLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-cambiarEstado"
+      }
+    },
+    "ListarMedidasLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarMedidas"
+      }
+    },
+    "QuitarMedidaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-quitarMedida"
+      }
+    },
+    "ListarProyectosLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarProyectos"
+      }
+    },
+    "ListarIncidenciasPorMedidaLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": "/aws/lambda/festival-check-in-equipo01-listarIncidenciasPorMedida"
+      }
+    },
+    "CrearObraLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/eventos/crear-obra/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearObra",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearObraLogGroup"
+      ]
+    },
+    "SaludLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/salud/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-salud",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "SaludLogGroup"
+      ]
+    },
+    "CrearEventoLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/eventos/crear-evento/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearEvento",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearEventoLogGroup"
+      ]
+    },
+    "BuscarEventoLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/eventos/buscar-evento/handler.buscarEventoHandler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-buscarEvento",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "BuscarEventoLogGroup"
+      ]
+    },
+    "ListarEventosLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/eventos/listar-eventos/handler.listarEventosHandler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarEventos",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarEventosLogGroup"
+      ]
+    },
+    "CrearUsuarioLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/usuarios/crear-usuario/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearUsuario",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearUsuarioLogGroup"
+      ]
+    },
+    "ConsultarInscripcionLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/inscripciones/consultar-inscripcion/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-consultarInscripcion",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ConsultarInscripcionLogGroup"
+      ]
+    },
+    "InscribirUsuarioLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/inscripciones/inscribir-usuario/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-inscribirUsuario",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "InscribirUsuarioLogGroup"
+      ]
+    },
+    "CrearProyectoLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/proyectos/crear-proyecto/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearProyecto",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearProyectoLogGroup"
+      ]
+    },
+    "CrearIncidenciaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias/crear-incidencia/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearIncidencia",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearIncidenciaLogGroup"
+      ]
+    },
+    "ModificarPrioridadLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias/modificar-prioridad/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-modificarPrioridad",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ModificarPrioridadLogGroup"
+      ]
+    },
+    "ListarIncidenciasPorProyectoLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias/listar-por-proyecto/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarIncidenciasPorProyecto",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarIncidenciasPorProyectoLogGroup"
+      ]
+    },
+    "ListarIncidenciasLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias/listar-incidencias/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarIncidencias",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarIncidenciasLogGroup"
+      ]
+    },
+    "EliminarIncidenciaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias/eliminar-incidencia/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-eliminarIncidencia",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "EliminarIncidenciaLogGroup"
+      ]
+    },
+    "CrearMedidaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/medidas-correctivas/crear-medida/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-crearMedida",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CrearMedidaLogGroup"
+      ]
+    },
+    "AnadirMedidaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias-medidas/anadir-medida/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-anadirMedida",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "AnadirMedidaLogGroup"
+      ]
+    },
+    "CambiarEstadoLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias-medidas/cambiar-estado/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-cambiarEstado",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "CambiarEstadoLogGroup"
+      ]
+    },
+    "ListarMedidasLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias-medidas/listar-medidas/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarMedidas",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarMedidasLogGroup"
+      ]
+    },
+    "QuitarMedidaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/incidencias-medidas/quitar-medida/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-quitarMedida",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "QuitarMedidaLogGroup"
+      ]
+    },
+    "ListarProyectosLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/proyectos/listar-proyectos/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarProyectos",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarProyectosLogGroup"
+      ]
+    },
+    "ListarIncidenciasPorMedidaLambdaFunction": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "Code": {
+          "S3Bucket": {
+            "Ref": "ServerlessDeploymentBucket"
+          },
+          "S3Key": "serverless/festival-check-in/equipo01/1796301170475-2026-12-03T12:32:50.475Z/festival-check-in.zip"
+        },
+        "Handler": "src/medidas-correctivas/listar-incidencias/handler.handler",
+        "Runtime": "nodejs22.x",
+        "FunctionName": "festival-check-in-equipo01-listarIncidenciasPorMedida",
+        "MemorySize": 1024,
+        "Timeout": 6,
+        "Environment": {
+          "Variables": {
+            "FCI_TABLA_EVENTOS": {
+              "Ref": "FestivalCheckInEventos"
+            },
+            "FCI_TABLA_INSCRIPCIONES": {
+              "Ref": "FestivalCheckInInscripciones"
+            },
+            "FCI_TABLA_USUARIOS": {
+              "Ref": "FestivalCheckInUsuarios"
+            },
+            "TABLA_PROYECTOS": {
+              "Ref": "TablaProyectos"
+            },
+            "TABLA_INCIDENCIAS": {
+              "Ref": "TablaIncidenciasProyecto"
+            },
+            "TABLA_MEDIDAS": {
+              "Ref": "TablaMedidas"
+            },
+            "TABLA_INCIDENCIA_MEDIDA": {
+              "Ref": "TablaIncidenciaMedida"
+            }
+          }
+        },
+        "Role": "arn:aws:iam::110965635940:role/LabRole"
+      },
+      "DependsOn": [
+        "ListarIncidenciasPorMedidaLogGroup"
+      ]
+    },
+    "CrearObraLambdaVersion7jZnL7l7HuHN6qYiPGhdf3N75gfSrj1xIgdy7pdd0Y": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearObraLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "SaludLambdaVersion5T0tNaSzGseZGXcadG3keZ7tQhs1xsxxrt0T4R7v6I": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "SaludLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CrearEventoLambdaVersionfX2g0Mg3cGaOZNLKRik6Ft5ky2wBYlhuxfeO8M148": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearEventoLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "BuscarEventoLambdaVersionioXTaNxU8T15rWZ8AmLFk33mfbDrOz8EF7ARARiUg": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "BuscarEventoLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarEventosLambdaVersion4aAgh7b58c76NhoBi6KwLRYB3dou2J1PjFCI5qNtno": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarEventosLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CrearUsuarioLambdaVersion4YqvuKt6bbqgtWYkIFJxuL8TZ5JPqnMMd35gyCYZnU": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearUsuarioLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ConsultarInscripcionLambdaVersionoNb5RhjPrHtf1HOn57Y5HLu7zIsj9Eqv35DWUIzUlDU": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ConsultarInscripcionLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "InscribirUsuarioLambdaVersionGR47SYQo61P9eTONkGaUECRtJQGRthz8y0KTkpUqCl0": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "InscribirUsuarioLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CrearProyectoLambdaVersionXXmrJn0vfMbmk1tFavkua8TeKTgD9V625j9LVjG5kgI": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearProyectoLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CrearIncidenciaLambdaVersionRdcSR1CJcaCnQ6FPIindi6ljLgAArFYlxchOiXlpM": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearIncidenciaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ModificarPrioridadLambdaVersionpGaD6LeBNm9UMBh59PLU0IHXuU7MvoAjXVIZ8K3RiM": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ModificarPrioridadLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarIncidenciasPorProyectoLambdaVersion8ZWu0tvcK8qguQcZAdBhr0IKmqZMHC7eA3ABo6hH4": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarIncidenciasPorProyectoLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarIncidenciasLambdaVersionCfNz7FXWcw0scsenqLM9FjwJV6WYoYYT2jROgoIBo": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarIncidenciasLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "EliminarIncidenciaLambdaVersionNjtRF7zSx20q5CgBvoygGpIE61AdaLytkEek0YFtec": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "EliminarIncidenciaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CrearMedidaLambdaVersionWTTWTBDG2xBBFZyjjYIl3wbUBC4KgUTBXeuCfzwMu4": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CrearMedidaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "AnadirMedidaLambdaVersionKUsJ39fkfKt8k2qAvsYZfmNOU3VswVjNo6Up75bw0": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "AnadirMedidaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "CambiarEstadoLambdaVersioniblwckwESyv423okiSPZ37HjEG6hCqr5nP5kGcfI": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "CambiarEstadoLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarMedidasLambdaVersionFRL2eaMAFwSUb7vFs1gc4H1h8iuf4yIUO95cZOFOtQ": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarMedidasLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "QuitarMedidaLambdaVersionyWC7VvflXmjWdTSZH5jtXU00NtVn6MGCDzPCkfoiXA": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "QuitarMedidaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarProyectosLambdaVersionuLRmM5Dwqp3LRU23hSk9ixcu7YzbVhFBWwPKtZve8": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarProyectosLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "ListarIncidenciasPorMedidaLambdaVersion9xnub2xxYww5TfJIKycx4dDB94gIdoknmfjoCoVrBY": {
+      "Type": "AWS::Lambda::Version",
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "ListarIncidenciasPorMedidaLambdaFunction"
+        },
+        "CodeSha256": "uYlF8s9qbySfweHY/LQx8gm1Ms9lu/m0IY/VcR/LKEc="
+      }
+    },
+    "HttpApi": {
+      "Type": "AWS::ApiGatewayV2::Api",
+      "Properties": {
+        "Name": "equipo01-festival-check-in",
+        "ProtocolType": "HTTP",
+        "CorsConfiguration": {
+          "AllowHeaders": [
+            "Content-Type"
+          ],
+          "AllowMethods": [
+            "GET",
+            "POST"
+          ],
+          "AllowOrigins": [
+            "https://albertohdezakkari.github.io"
+          ]
+        }
+      }
+    },
+    "HttpApiStage": {
+      "Type": "AWS::ApiGatewayV2::Stage",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "StageName": "$default",
+        "AutoDeploy": true,
+        "DefaultRouteSettings": {
+          "DetailedMetricsEnabled": false
+        }
+      }
+    },
+    "CrearObraLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearObraLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearObra": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearObraLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostObras": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /obras",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearObra"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearObra"
+    },
+    "SaludLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "SaludLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationSalud": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "SaludLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetSalud": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /salud",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationSalud"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationSalud"
+    },
+    "CrearEventoLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearEventoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearEvento": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearEventoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostEvents": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /events",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearEvento"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearEvento"
+    },
+    "BuscarEventoLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "BuscarEventoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationBuscarEvento": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "BuscarEventoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetEventsEventidVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /events/{eventId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationBuscarEvento"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationBuscarEvento"
+    },
+    "ListarEventosLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarEventosLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarEventos": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarEventosLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetEvents": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /events",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarEventos"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarEventos"
+    },
+    "CrearUsuarioLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearUsuarioLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearUsuario": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearUsuarioLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostUsers": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /users",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearUsuario"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearUsuario"
+    },
+    "ConsultarInscripcionLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ConsultarInscripcionLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationConsultarInscripcion": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ConsultarInscripcionLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetEventsEventidVarRegistrationsUseridVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /events/{eventId}/registrations/{userId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationConsultarInscripcion"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationConsultarInscripcion"
+    },
+    "InscribirUsuarioLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "InscribirUsuarioLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationInscribirUsuario": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "InscribirUsuarioLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostEventsEventidVarRegistrations": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /events/{eventId}/registrations",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationInscribirUsuario"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationInscribirUsuario"
+    },
+    "HttpApiRoutePostEventsEventidVarRegistrationsUseridVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /events/{eventId}/registrations/{userId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationInscribirUsuario"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationInscribirUsuario"
+    },
+    "CrearProyectoLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearProyectoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearProyecto": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearProyectoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostProyectos": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /proyectos",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearProyecto"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearProyecto"
+    },
+    "CrearIncidenciaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearIncidenciaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearIncidencia": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearIncidenciaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostProyectosProyectoidVarIncidencias": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /proyectos/{proyectoId}/incidencias",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearIncidencia"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearIncidencia"
+    },
+    "ModificarPrioridadLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ModificarPrioridadLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationModificarPrioridad": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ModificarPrioridadLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePatchIncidenciasIncidenciaidVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "PATCH /incidencias/{incidenciaId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationModificarPrioridad"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationModificarPrioridad"
+    },
+    "ListarIncidenciasPorProyectoLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasPorProyectoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarIncidenciasPorProyecto": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasPorProyectoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetProyectosProyectoidVarIncidencias": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /proyectos/{proyectoId}/incidencias",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarIncidenciasPorProyecto"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarIncidenciasPorProyecto"
+    },
+    "ListarIncidenciasLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarIncidencias": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetIncidencias": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /incidencias",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarIncidencias"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarIncidencias"
+    },
+    "EliminarIncidenciaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "EliminarIncidenciaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationEliminarIncidencia": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "EliminarIncidenciaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteDeleteIncidenciasIncidenciaidVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "DELETE /incidencias/{incidenciaId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationEliminarIncidencia"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationEliminarIncidencia"
+    },
+    "CrearMedidaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CrearMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCrearMedida": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CrearMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostMedidasDashcorrectivas": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /medidas-correctivas",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCrearMedida"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCrearMedida"
+    },
+    "AnadirMedidaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "AnadirMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationAnadirMedida": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "AnadirMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePostIncidenciasIncidenciaidVarMedidas": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "POST /incidencias/{incidenciaId}/medidas",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationAnadirMedida"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationAnadirMedida"
+    },
+    "CambiarEstadoLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "CambiarEstadoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationCambiarEstado": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "CambiarEstadoLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRoutePatchIncidenciasIncidenciaidVarMedidasMedidaidVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "PATCH /incidencias/{incidenciaId}/medidas/{medidaId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationCambiarEstado"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationCambiarEstado"
+    },
+    "ListarMedidasLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarMedidasLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarMedidas": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarMedidasLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetIncidenciasIncidenciaidVarMedidas": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /incidencias/{incidenciaId}/medidas",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarMedidas"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarMedidas"
+    },
+    "QuitarMedidaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "QuitarMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationQuitarMedida": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "QuitarMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteDeleteIncidenciasIncidenciaidVarMedidasMedidaidVar": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "DELETE /incidencias/{incidenciaId}/medidas/{medidaId}",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationQuitarMedida"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationQuitarMedida"
+    },
+    "ListarProyectosLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarProyectosLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarProyectos": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarProyectosLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetProyectos": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /proyectos",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarProyectos"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarProyectos"
+    },
+    "ListarIncidenciasPorMedidaLambdaPermissionHttpApi": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasPorMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "apigateway.amazonaws.com",
+        "SourceArn": {
+          "Fn::Join": [
+            "",
+            [
+              "arn:",
+              {
+                "Ref": "AWS::Partition"
+              },
+              ":execute-api:",
+              {
+                "Ref": "AWS::Region"
+              },
+              ":",
+              {
+                "Ref": "AWS::AccountId"
+              },
+              ":",
+              {
+                "Ref": "HttpApi"
+              },
+              "/*"
+            ]
+          ]
+        }
+      }
+    },
+    "HttpApiIntegrationListarIncidenciasPorMedida": {
+      "Type": "AWS::ApiGatewayV2::Integration",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "IntegrationType": "AWS_PROXY",
+        "IntegrationUri": {
+          "Fn::GetAtt": [
+            "ListarIncidenciasPorMedidaLambdaFunction",
+            "Arn"
+          ]
+        },
+        "PayloadFormatVersion": "2.0",
+        "TimeoutInMillis": 30000
+      }
+    },
+    "HttpApiRouteGetMedidasDashcorrectivasMedidaidVarIncidencias": {
+      "Type": "AWS::ApiGatewayV2::Route",
+      "Properties": {
+        "ApiId": {
+          "Ref": "HttpApi"
+        },
+        "RouteKey": "GET /medidas-correctivas/{medidaId}/incidencias",
+        "Target": {
+          "Fn::Join": [
+            "/",
+            [
+              "integrations",
+              {
+                "Ref": "HttpApiIntegrationListarIncidenciasPorMedida"
+              }
+            ]
+          ]
+        }
+      },
+      "DependsOn": "HttpApiIntegrationListarIncidenciasPorMedida"
+    },
+    "TablaObras": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "OBRAS",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "OBRA_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "OBRA_ID",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "TablaIncidencias": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "INCIDENCIAS",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "OBRA_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "KeyType": "HASH"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "PorObra",
+            "KeySchema": [
+              {
+                "AttributeName": "OBRA_ID",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "INCIDENCIA_ID",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "INCLUDE",
+              "NonKeyAttributes": [
+                "DESCRIPCION",
+                "PRIORIDAD"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "FestivalCheckInEventos": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "FCI_EVENTOS_equipo01",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "EVENT_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "EVENT_ID",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "FestivalCheckInInscripciones": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "FCI_INSCRIPCIONES_equipo01",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "EVENT_ID",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "USER_ID",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "EVENT_ID",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "USER_ID",
+            "KeyType": "RANGE"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "PorUsuario",
+            "KeySchema": [
+              {
+                "AttributeName": "USER_ID",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "EVENT_ID",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "KEYS_ONLY"
+            }
+          }
+        ]
+      }
+    },
+    "FestivalCheckInUsuarios": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "FCI_USUARIOS_equipo01",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "USER_ID",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "USER_ID",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "TablaProyectos": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "PROYECTOS_examen-ch15-20261203",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "PROYECTO_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "PROYECTO_ID",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "TablaIncidenciasProyecto": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "INCIDENCIAS_examen-ch15-20261203",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "PROYECTO_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "KeyType": "HASH"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "PorProyecto",
+            "KeySchema": [
+              {
+                "AttributeName": "PROYECTO_ID",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "INCIDENCIA_ID",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "INCLUDE",
+              "NonKeyAttributes": [
+                "DESCRIPCION",
+                "PRIORIDAD",
+                "UBICACION"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "TablaMedidas": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "MEDIDAS_CORRECTIVAS_examen-ch15-20261203",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "MEDIDA_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "MEDIDA_ID",
+            "KeyType": "HASH"
+          }
+        ]
+      }
+    },
+    "TablaIncidenciaMedida": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "TableName": "INCIDENCIA_MEDIDA_examen-ch15-20261203",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "AttributeType": "N"
+          },
+          {
+            "AttributeName": "MEDIDA_ID",
+            "AttributeType": "N"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "INCIDENCIA_ID",
+            "KeyType": "HASH"
+          },
+          {
+            "AttributeName": "MEDIDA_ID",
+            "KeyType": "RANGE"
+          }
+        ],
+        "GlobalSecondaryIndexes": [
+          {
+            "IndexName": "PorMedida",
+            "KeySchema": [
+              {
+                "AttributeName": "MEDIDA_ID",
+                "KeyType": "HASH"
+              },
+              {
+                "AttributeName": "INCIDENCIA_ID",
+                "KeyType": "RANGE"
+              }
+            ],
+            "Projection": {
+              "ProjectionType": "INCLUDE",
+              "NonKeyAttributes": [
+                "ESTADO",
+                "OBSERVACION"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "ServerlessDeploymentBucketName": {
+      "Value": {
+        "Ref": "ServerlessDeploymentBucket"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ServerlessDeploymentBucketName"
+      }
+    },
+    "CrearObraLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearObraLambdaVersion7jZnL7l7HuHN6qYiPGhdf3N75gfSrj1xIgdy7pdd0Y"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearObraLambdaFunctionQualifiedArn"
+      }
+    },
+    "SaludLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "SaludLambdaVersion5T0tNaSzGseZGXcadG3keZ7tQhs1xsxxrt0T4R7v6I"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-SaludLambdaFunctionQualifiedArn"
+      }
+    },
+    "CrearEventoLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearEventoLambdaVersionfX2g0Mg3cGaOZNLKRik6Ft5ky2wBYlhuxfeO8M148"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearEventoLambdaFunctionQualifiedArn"
+      }
+    },
+    "BuscarEventoLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "BuscarEventoLambdaVersionioXTaNxU8T15rWZ8AmLFk33mfbDrOz8EF7ARARiUg"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-BuscarEventoLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarEventosLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarEventosLambdaVersion4aAgh7b58c76NhoBi6KwLRYB3dou2J1PjFCI5qNtno"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarEventosLambdaFunctionQualifiedArn"
+      }
+    },
+    "CrearUsuarioLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearUsuarioLambdaVersion4YqvuKt6bbqgtWYkIFJxuL8TZ5JPqnMMd35gyCYZnU"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearUsuarioLambdaFunctionQualifiedArn"
+      }
+    },
+    "ConsultarInscripcionLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ConsultarInscripcionLambdaVersionoNb5RhjPrHtf1HOn57Y5HLu7zIsj9Eqv35DWUIzUlDU"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ConsultarInscripcionLambdaFunctionQualifiedArn"
+      }
+    },
+    "InscribirUsuarioLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "InscribirUsuarioLambdaVersionGR47SYQo61P9eTONkGaUECRtJQGRthz8y0KTkpUqCl0"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-InscribirUsuarioLambdaFunctionQualifiedArn"
+      }
+    },
+    "CrearProyectoLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearProyectoLambdaVersionXXmrJn0vfMbmk1tFavkua8TeKTgD9V625j9LVjG5kgI"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearProyectoLambdaFunctionQualifiedArn"
+      }
+    },
+    "CrearIncidenciaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearIncidenciaLambdaVersionRdcSR1CJcaCnQ6FPIindi6ljLgAArFYlxchOiXlpM"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearIncidenciaLambdaFunctionQualifiedArn"
+      }
+    },
+    "ModificarPrioridadLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ModificarPrioridadLambdaVersionpGaD6LeBNm9UMBh59PLU0IHXuU7MvoAjXVIZ8K3RiM"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ModificarPrioridadLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarIncidenciasPorProyectoLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarIncidenciasPorProyectoLambdaVersion8ZWu0tvcK8qguQcZAdBhr0IKmqZMHC7eA3ABo6hH4"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarIncidenciasPorProyectoLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarIncidenciasLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarIncidenciasLambdaVersionCfNz7FXWcw0scsenqLM9FjwJV6WYoYYT2jROgoIBo"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarIncidenciasLambdaFunctionQualifiedArn"
+      }
+    },
+    "EliminarIncidenciaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "EliminarIncidenciaLambdaVersionNjtRF7zSx20q5CgBvoygGpIE61AdaLytkEek0YFtec"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-EliminarIncidenciaLambdaFunctionQualifiedArn"
+      }
+    },
+    "CrearMedidaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CrearMedidaLambdaVersionWTTWTBDG2xBBFZyjjYIl3wbUBC4KgUTBXeuCfzwMu4"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CrearMedidaLambdaFunctionQualifiedArn"
+      }
+    },
+    "AnadirMedidaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "AnadirMedidaLambdaVersionKUsJ39fkfKt8k2qAvsYZfmNOU3VswVjNo6Up75bw0"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-AnadirMedidaLambdaFunctionQualifiedArn"
+      }
+    },
+    "CambiarEstadoLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "CambiarEstadoLambdaVersioniblwckwESyv423okiSPZ37HjEG6hCqr5nP5kGcfI"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-CambiarEstadoLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarMedidasLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarMedidasLambdaVersionFRL2eaMAFwSUb7vFs1gc4H1h8iuf4yIUO95cZOFOtQ"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarMedidasLambdaFunctionQualifiedArn"
+      }
+    },
+    "QuitarMedidaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "QuitarMedidaLambdaVersionyWC7VvflXmjWdTSZH5jtXU00NtVn6MGCDzPCkfoiXA"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-QuitarMedidaLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarProyectosLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarProyectosLambdaVersionuLRmM5Dwqp3LRU23hSk9ixcu7YzbVhFBWwPKtZve8"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarProyectosLambdaFunctionQualifiedArn"
+      }
+    },
+    "ListarIncidenciasPorMedidaLambdaFunctionQualifiedArn": {
+      "Description": "Current Lambda function version",
+      "Value": {
+        "Ref": "ListarIncidenciasPorMedidaLambdaVersion9xnub2xxYww5TfJIKycx4dDB94gIdoknmfjoCoVrBY"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-ListarIncidenciasPorMedidaLambdaFunctionQualifiedArn"
+      }
+    },
+    "HttpApiId": {
+      "Description": "Id of the HTTP API",
+      "Value": {
+        "Ref": "HttpApi"
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-HttpApiId"
+      }
+    },
+    "HttpApiUrl": {
+      "Description": "URL of the HTTP API",
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "https://",
+            {
+              "Ref": "HttpApi"
+            },
+            ".execute-api.",
+            {
+              "Ref": "AWS::Region"
+            },
+            ".",
+            {
+              "Ref": "AWS::URLSuffix"
+            }
+          ]
+        ]
+      },
+      "Export": {
+        "Name": "sls-festival-check-in-equipo01-HttpApiUrl"
+      }
+    },
+    "NombreTablaEventosFCI": {
+      "Value": {
+        "Ref": "FestivalCheckInEventos"
+      }
+    },
+    "NombreTablaInscripcionesFCI": {
+      "Value": {
+        "Ref": "FestivalCheckInInscripciones"
+      }
+    },
+    "NombreTablaUsuariosFCI": {
+      "Value": {
+        "Ref": "FestivalCheckInUsuarios"
+      }
+    }
+  }
+}
